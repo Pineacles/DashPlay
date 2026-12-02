@@ -2,6 +2,8 @@
 
 DashPlay is a YouTube player for Android Auto, made for car screens. I forked [Fermata Media Player](https://github.com/AndreyPavlenko/Fermata) by Andrey Pavlenko and contributors and cut it down to YouTube only. This is a hobby project, tested by one person in one car.
 
+<img src="screenshots/player.jpg" alt="Player with the car controls" width="100%">
+
 ## What it does
 
 DashPlay loads YouTube's mobile site and puts its own car-sized controls on top.
@@ -16,6 +18,18 @@ DashPlay loads YouTube's mobile site and puts its own car-sized controls on top.
 - Picks up where it was after a crash
 
 Audio and video can be out of sync in a car because car speakers play late. DashPlay can delay the picture to match. It can measure the delay itself by playing test sounds through the car and listening with the phone's microphone.
+
+## Screenshots
+
+<p>
+  <img src="screenshots/search.jpg" alt="Search results" width="49%">
+  <img src="screenshots/settings.jpg" alt="Settings panel next to the video" width="49%">
+</p>
+<p>
+  <img src="screenshots/sync.jpg" alt="Audio and video sync page" width="49%">
+</p>
+
+Taken on an emulator at car screen size. The films shown are Big Buck Bunny (c) 2008 Blender Foundation, www.bigbuckbunny.org, CC BY 3.0, and Blender Studio open movies.
 
 ## How it works
 
