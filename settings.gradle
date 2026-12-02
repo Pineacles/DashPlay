@@ -1,0 +1,12 @@
+// Car screen: the picture is covered unless the car is known to be parked
+gradle.ext.parkedOnly = !'false'.equals(settings.providers.gradleProperty('PARKED_ONLY').getOrNull())
+def abi = gradle.startParameter.projectProperties.get('ABI')
+gradle.ext.abiFilters = (abi != null) ? abi.split(",") : ['arm64-v8a', 'armeabi-v7a', 'x86_64']
+gradle.ext.modules = [':web']
+
+rootProject.name = 'DashPlay'
+include ':fermata'
+include ':utils'
+project(':utils').projectDir = file('depends/utils')
+include ':web'
+project(':web').projectDir = file('modules/web')

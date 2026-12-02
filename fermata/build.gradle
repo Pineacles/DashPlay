@@ -1,0 +1,93 @@
+if (!file('lib/auto/aauto.aar').isFile()) {
+    throw new GradleException('Missing fermata/lib/auto/aauto.aar: the file is not included and must be supplied')
+}
+
+def keystoreFile = rootProject.file('keystore.properties')
+
+android {
+    if (keystoreFile.isFile()) {
+        def ks = new Properties()
+        keystoreFile.withInputStream { ks.load(it) }
+        signingConfigs {
+            release {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+
+    defaultConfig {
+        namespace = 'me.aap.fermata'
+        applicationId project.getProperties().getOrDefault('APP_ID', 'app.dashplay')
+        versionCode VERSION_CODE
+        versionName VERSION_NAME
+        base.archivesName = "dashplay-$versionName"
+        buildConfigField "boolean", 'YT_ONLY', 'true'
+        buildConfigField "boolean", 'PARKED_ONLY', "${gradle.ext.parkedOnly}"
+        // -PWEBVIEW_DEBUG=true: inspectable WebViews (chrome://inspect). Never for a release build.
+        buildConfigField "boolean", 'WEBVIEW_DEBUG', "${project.getProperties().getOrDefault('WEBVIEW_DEBUG', 'false')}"
+
+        ndk {
+            //noinspection ChromeOsAbiSupport
+            abiFilters = gradle.ext.abiFilters
+        }
+    }
+
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    '../proguard-rules.pro', '../depends/utils/proguard-rules.pro'
+            signingConfig = signingConfigs.findByName('release')
+            buildConfigField "boolean", 'D', 'false'
+        }
+
+        debug {
+            debuggable true
+            applicationIdSuffix '.debug'
+            signingConfig = signingConfigs.debug
+            buildConfigField "boolean", 'D', 'true'
+        }
+    }
+
+    flavorDimensions += "version"
+
+    productFlavors {
+        auto {
+            dimension "version"
+            resValue "string", "app_name", "DashPlay"
+            resValue "string", "media_service_name", "DashPlay Audio"
+            resValue "drawable", "media_service_icon", "@drawable/media_service_audio"
+            buildConfigField "boolean", 'AUTO', 'true'
+
+            dependencies {
+                implementation files('lib/auto/aauto.aar')
+            }
+        }
+    }
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/license.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt', 'META-INF/notice.txt', 'META-INF/ASL2.0', 'META-INF/*.version']
+        }
+    }
+
+    dynamicFeatures.addAll(gradle.ext.modules)
+
+    namespace = 'me.aap.fermata'
+}
+
+dependencies {
+    implementation project(':utils')
+    implementation libs.androidxMedia
+    implementation libs.androidxAppcompat
+    implementation libs.androidMaterial
+    implementation libs.androidxConstraintlayout
+    implementation libs.androidxSwiperefreshlayout
+    implementation libs.googlePlayFeatureDelivery
+    implementation libs.androidxAnnotation
+    implementation libs.androidxLegacySupportCore
+    implementation libs.androidxLocalbroadcastmanager
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include
+            domain="sharedpref"
+            path="." />
+        <exclude
+            domain="sharedpref"
+            path="folders.xml" />
+        <exclude
+            domain="sharedpref"
+            path="uri_to_path.xml" />
+        <exclude
+            domain="sharedpref"
+            path="atv.xml" />
+        <exclude
+            domain="sharedpref"
+            path="image-cache.xml" />
+        <exclude
+            domain="sharedpref"
+            path="WebViewChromiumPrefs.xml" />
+        <exclude
+            domain="sharedpref"
+            path="tvm3u.xml" />
+        <exclude
+            domain="sharedpref"
+            path="web.xml" />
+        <exclude
+            domain="sharedpref"
+            path="crashlog.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include
+            domain="sharedpref"
+            path="." />
+        <exclude
+            domain="sharedpref"
+            path="folders.xml" />
+        <exclude
+            domain="sharedpref"
+            path="uri_to_path.xml" />
+        <exclude
+            domain="sharedpref"
+            path="atv.xml" />
+        <exclude
+            domain="sharedpref"
+            path="image-cache.xml" />
+        <exclude
+            domain="sharedpref"
+            path="WebViewChromiumPrefs.xml" />
+        <exclude
+            domain="sharedpref"
+            path="tvm3u.xml" />
+        <exclude
+            domain="sharedpref"
+            path="web.xml" />
+        <exclude
+            domain="sharedpref"
+            path="crashlog.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,47 @@
+# Build
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+build/
+dist/
+out/
+captures/
+*.apk
+*.aab
+*.apks
+*.ap_
+*.dex
+*.class
+*.hprof
+
+# Local configuration and secrets
+local.properties
+keystore.properties
+signing.properties
+google-services.json
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+
+# Not distributed with the sources
+fermata/lib/auto/aauto.aar
+
+# Logs
+*.log
+hs_err_pid*
+
+# IDE, OS
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+*.iml
+.DS_Store
+Thumbs.db

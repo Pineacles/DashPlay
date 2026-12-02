@@ -1,0 +1,172 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <me.aap.fermata.addon.web.yt.YoutubeRail
+        android:id="@+id/yt_rail"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom"
+        android:background="#0F0F0F"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/yt_nav_back"
+            style="@style/YtNavItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/yt_back">
+
+            <ImageView
+                style="@style/YtNavIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/arrow_back" />
+
+            <TextView
+                style="@style/YtNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/yt_back" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/yt_nav_search"
+            style="@style/YtNavItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/yt_search">
+
+            <ImageView
+                style="@style/YtNavIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/yt_nav_search" />
+
+            <TextView
+                style="@style/YtNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/yt_search" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/yt_nav_home"
+            style="@style/YtNavItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/yt_home">
+
+            <ImageView
+                style="@style/YtNavIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/yt_nav_home" />
+
+            <TextView
+                style="@style/YtNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/yt_home" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/yt_nav_subscriptions"
+            style="@style/YtNavItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/yt_subscriptions">
+
+            <ImageView
+                style="@style/YtNavIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/yt_nav_subscriptions" />
+
+            <TextView
+                style="@style/YtNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/yt_subs" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/yt_nav_history"
+            style="@style/YtNavItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/yt_history">
+
+            <ImageView
+                style="@style/YtNavIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/yt_nav_history" />
+
+            <TextView
+                style="@style/YtNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/yt_history" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/yt_nav_you"
+            style="@style/YtNavItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/yt_you">
+
+            <ImageView
+                style="@style/YtNavIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/yt_nav_you" />
+
+            <TextView
+                style="@style/YtNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/yt_you" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/yt_nav_settings"
+            style="@style/YtNavItem"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/settings">
+
+            <ImageView
+                style="@style/YtNavIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/yt_nav_settings" />
+
+            <TextView
+                style="@style/YtNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/settings" />
+        </LinearLayout>
+    </me.aap.fermata.addon.web.yt.YoutubeRail>
+
+    <me.aap.fermata.addon.web.yt.YoutubeWebView
+        android:id="@+id/ytWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <me.aap.fermata.addon.web.yt.YoutubeVideoView
+        android:id="@+id/ytVideoView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+</FrameLayout>

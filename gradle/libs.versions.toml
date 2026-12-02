@@ -1,0 +1,76 @@
+[versions]
+# App
+appVersionCode = "1"
+appVersionName = "1.0.0"
+
+# Build tooling
+agp = "9.4.1"
+
+# SDK
+sdkMin = "28"
+sdkTarget = "36"
+sdkCompile = "36"
+
+# NDK
+ndkVersion = "29.0.14206865"
+
+# AndroidX
+androidxAnnotation = "1.10.0"
+androidxAppcompat = "1.8.0"
+androidxConstraintlayout = "2.2.2"
+androidxCore = "1.19.0"
+androidxFragment = "1.9.0"
+androidxLegacySupport = "1.0.0"
+androidxLocalbroadcastmanager = "1.1.0"
+androidxMedia = "1.8.0"
+androidxSwiperefreshlayout = "1.2.0"
+androidxWebkit = "1.17.0"
+
+# Google
+androidMaterial = "1.14.0"
+googlePlayFeatureDelivery = "2.1.0"
+
+# Guava
+guava = "33.7.1-android"
+
+# Bouncycastle
+bouncycastle = "1.86"
+
+# Desugar
+desugarJdkLibs = "2.1.5"
+
+# Test
+junit4 = "4.13.2"
+junit5 = "6.1.3"
+androidxTestJunit = "1.3.0"
+androidxTestEspresso = "3.7.0"
+
+[libraries]
+# AndroidX
+androidxAnnotation                = { group = "androidx.annotation",               name = "annotation",                    version.ref = "androidxAnnotation" }
+androidxAppcompat                 = { group = "androidx.appcompat",                 name = "appcompat",                     version.ref = "androidxAppcompat" }
+androidxConstraintlayout          = { group = "androidx.constraintlayout",          name = "constraintlayout",              version.ref = "androidxConstraintlayout" }
+androidxLegacySupportCore         = { group = "androidx.legacy",                    name = "legacy-support-core-utils",     version.ref = "androidxLegacySupport" }
+androidxLocalbroadcastmanager     = { group = "androidx.localbroadcastmanager",     name = "localbroadcastmanager",         version.ref = "androidxLocalbroadcastmanager" }
+androidxMedia                     = { group = "androidx.media",                     name = "media",                         version.ref = "androidxMedia" }
+androidxSwiperefreshlayout        = { group = "androidx.swiperefreshlayout",        name = "swiperefreshlayout",            version.ref = "androidxSwiperefreshlayout" }
+androidxWebkit                    = { group = "androidx.webkit",                    name = "webkit",                        version.ref = "androidxWebkit" }
+
+# Google
+androidMaterial                   = { group = "com.google.android.material",        name = "material",                      version.ref = "androidMaterial" }
+googlePlayFeatureDelivery         = { group = "com.google.android.play",            name = "feature-delivery",              version.ref = "googlePlayFeatureDelivery" }
+
+# Bouncycastle
+bouncycastleProvider              = { group = "org.bouncycastle",                   name = "bcprov-jdk18on",                version.ref = "bouncycastle" }
+bouncycastlePkix                  = { group = "org.bouncycastle",                   name = "bcpkix-jdk18on",                version.ref = "bouncycastle" }
+
+# Desugar
+desugarJdkLibs                    = { group = "com.android.tools",                  name = "desugar_jdk_libs",              version.ref = "desugarJdkLibs" }
+
+# Test
+junit4                            = { group = "junit",                              name = "junit",                         version.ref = "junit4" }
+junit5Api                         = { group = "org.junit.jupiter",                  name = "junit-jupiter-api",             version.ref = "junit5" }
+junit5Engine                      = { group = "org.junit.jupiter",                  name = "junit-jupiter-engine",          version.ref = "junit5" }
+junit5Params                      = { group = "org.junit.jupiter",                  name = "junit-jupiter-params",          version.ref = "junit5" }
+androidxTestJunit                 = { group = "androidx.test.ext",                  name = "junit",                         version.ref = "androidxTestJunit" }
+androidxTestEspresso              = { group = "androidx.test.espresso",             name = "espresso-core",                 version.ref = "androidxTestEspresso" }

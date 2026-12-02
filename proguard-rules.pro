@@ -1,0 +1,3 @@
+-keepattributes LineNumberTable,SourceFile
+-keepnames class me.aap.** { *; }
+-keep class me.aap.fermata.auto.** { *; }
